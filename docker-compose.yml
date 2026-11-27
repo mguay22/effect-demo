@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: effect
+      POSTGRES_PASSWORD: effect
+      POSTGRES_DB: effect_demo
+    ports:
+      - "5460:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U effect -d effect_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
